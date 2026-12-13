@@ -3,310 +3,348 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Ver D 풀버전 · 미니멀 매거진·스토리텔링 톤 | Mummies &amp; Pyramids 102p</title>
+<title>Ver D · 미니멀 매거진·스토리텔링 v2 | Mummies & Pyramids 102p</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;700;900&family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@600;700;900&family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 
 <style>
-  :root { --paper: #FAF8F5; --ink: #1C1B19; --teal: #0E5B63; --sand: #C8A97E; --line: #E5DFD5; --muted: #6E6A63; }
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { font-family: 'Pretendard', -apple-system, sans-serif; background: var(--paper); color: var(--ink); line-height: 1.7; }
-  .serif { font-family: 'Noto Serif KR', 'Playfair Display', Georgia, serif; }
-  .wrap { max-width: 1020px; margin: 0 auto; padding: 0 36px; }
-  .sec { padding: 84px 0; border-bottom: 1px solid var(--line); }
-  .ed-header { display: grid; grid-template-columns: 0.44fr 0.56fr; gap: 40px; margin-bottom: 48px; align-items: end; }
-  .ed-header .kicker { font-size: 12px; letter-spacing: 0.14em; color: var(--teal); font-weight: 700; margin-bottom: 10px; }
-  .ed-header h2 { font-size: 31px; font-weight: 700; line-height: 1.32; word-break: keep-all; }
-  .ed-header p { font-size: 15.5px; color: var(--muted); word-break: keep-all; }
+  body { font-family: 'Pretendard', -apple-system, sans-serif; line-height: 1.55; -webkit-font-smoothing: antialiased; }
+  img { max-width: 100%; display: block; }
+  .wrap { max-width: 1020px; margin: 0 auto; padding: 0 24px; }
+  .sec { padding: 64px 0; }
+  .sec-head { text-align: center; margin-bottom: 34px; }
+  .sec-tag { display: inline-block; font-size: 12px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 8px; }
+  .sec-head h2 { font-size: 30px; font-weight: 900; letter-spacing: -0.025em; line-height: 1.28; word-break: keep-all; }
+  .sec-head p { font-size: 15.5px; margin-top: 8px; word-break: keep-all; }
 
-  /* 01 HERO */
-  .hero { padding: 68px 0 84px; border-bottom: 1px solid var(--line); }
-  .masthead { display: flex; justify-content: space-between; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); padding-bottom: 22px; border-bottom: 1px solid var(--line); margin-bottom: 48px; }
-  .hero-split { display: grid; grid-template-columns: 1fr 0.9fr; gap: 54px; align-items: center; }
-  .issue-tag { font-size: 12px; letter-spacing: 0.15em; color: var(--teal); font-weight: 700; text-transform: uppercase; margin-bottom: 16px; display: block; }
-  .hero h1 { font-size: 40px; font-weight: 700; line-height: 1.3; letter-spacing: -0.02em; margin-bottom: 20px; word-break: keep-all; }
-  .hero-lead { font-size: 16px; color: var(--muted); margin-bottom: 32px; word-break: keep-all; }
-  .meta-table { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px 24px; border-top: 1px solid var(--line); padding-top: 20px; }
-  .meta-table dt { font-size: 11px; letter-spacing: 0.1em; color: var(--muted); text-transform: uppercase; }
-  .meta-table dd { font-size: 14.5px; font-weight: 600; }
-  .hero-gallery { position: relative; }
-  .hero-gallery .main-photo { width: 100%; height: 420px; object-fit: cover; display: block; }
-  .hero-gallery .cover-inset { position: absolute; left: -30px; bottom: -26px; width: 175px; box-shadow: 0 24px 48px rgba(28,27,25,0.28); border: 4px solid var(--paper); }
+  /* 02 VOLUME SHOWCASE */
+  .wall-wrap { border-radius: 18px; overflow: hidden; box-shadow: 0 18px 40px rgba(0,0,0,0.14); margin-bottom: 22px; }
+  .wall-wrap img { width: 100%; }
+  .binder-split { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 22px; align-items: center; border-radius: 18px; overflow: hidden; }
+  .binder-split img { width: 100%; height: 100%; min-height: 290px; object-fit: cover; }
+  .binder-copy { padding: 26px; }
+  .binder-copy h3 { font-size: 22px; font-weight: 900; margin-bottom: 10px; word-break: keep-all; }
+  .binder-copy p { font-size: 14.5px; margin-bottom: 16px; word-break: keep-all; }
+  .mini-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .mini-stats div { padding: 10px 12px; border-radius: 10px; font-size: 13px; font-weight: 800; text-align: center; }
 
-  /* 02 STORY / PROBLEM */
-  .essay-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; }
-  .essay-grid img { width: 100%; height: 340px; object-fit: cover; display: block; }
-  .pull-quote { font-size: 22px; line-height: 1.5; color: var(--teal); border-left: 3px solid var(--teal); padding-left: 22px; margin-bottom: 22px; word-break: keep-all; }
-  .essay-body { font-size: 15.5px; color: var(--muted); word-break: keep-all; }
+  /* 03 BENTO PHOTO GRID */
+  .bento-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .bento-card { border-radius: 18px; overflow: hidden; }
+  .bento-img img { width: 100%; height: 270px; object-fit: cover; }
+  .bento-card figcaption { padding: 16px 20px; }
+  .bento-card strong { display: block; font-size: 17px; font-weight: 800; margin-bottom: 3px; }
+  .bento-card span { font-size: 13.5px; }
 
-  /* 03 BENEFITS */
-  .feature-photo-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 36px; align-items: center; }
-  .feature-photo-grid img { width: 100%; height: 350px; object-fit: cover; display: block; }
-  .story-points { list-style: none; }
-  .story-points li { padding: 18px 0; border-top: 1px solid var(--line); }
-  .story-points li:last-child { border-bottom: 1px solid var(--line); }
-  .story-points .idx { font-family: 'Playfair Display', serif; font-style: italic; font-size: 15px; color: var(--teal); margin-right: 10px; }
-  .story-points strong { font-size: 17px; font-weight: 700; }
-  .story-points p { font-size: 14px; color: var(--muted); margin-top: 5px; word-break: keep-all; }
+  /* 04 VISUAL CALLOUT SPOTLIGHT */
+  .spot-list { display: grid; gap: 24px; }
+  .spot-row { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 24px; align-items: center; border-radius: 18px; padding: 22px; }
+  .spot-row.rev { grid-template-columns: 0.95fr 1.05fr; }
+  .spot-page { position: relative; border-radius: 12px; overflow: hidden; box-shadow: 0 12px 28px rgba(0,0,0,0.12); }
+  .spot-page img { width: 100%; }
+  .spot-badge { display: inline-block; font-size: 12px; font-weight: 900; padding: 4px 12px; border-radius: 999px; margin-bottom: 10px; }
+  .spot-info h3 { font-size: 22px; font-weight: 900; margin-bottom: 12px; word-break: keep-all; }
+  .callouts { display: grid; gap: 10px; }
+  .co { padding: 11px 14px; border-radius: 10px; font-size: 14px; font-weight: 700; }
 
-  /* 04 GALLERY */
-  .gallery-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; margin-bottom: 44px; }
-  .g-item figure { background: #FFFFFF; padding: 14px; border: 1px solid var(--line); margin-bottom: 14px; }
-  .g-item img { width: 100%; display: block; }
-  .g-item .cap-num { font-family: 'Playfair Display', serif; font-style: italic; color: var(--teal); font-size: 14px; }
-  .g-item h4 { font-size: 16.5px; font-weight: 700; margin: 4px 0 6px; }
-  .g-item p { font-size: 13.5px; color: var(--muted); }
-  .bonus-strip { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; }
-  .bonus-card { background: #FFFFFF; border: 1px solid var(--line); padding: 12px; }
-  .bonus-thumb img { width: 100%; display: block; margin-bottom: 10px; border: 1px solid #EFECE6; }
-  .bonus-card h5 { font-size: 13.5px; font-weight: 700; margin-bottom: 4px; }
-  .bonus-card p { font-size: 12px; color: var(--muted); line-height: 1.45; }
+  /* 05 4-PART VISUAL GALLERY */
+  .pg-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .pg-card { border-radius: 18px; padding: 20px; }
+  .pg-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+  .pg-badge { font-size: 12px; font-weight: 900; padding: 4px 10px; border-radius: 6px; }
+  .pg-genre { font-size: 12px; font-weight: 700; }
+  .pg-card h4 { font-size: 18px; font-weight: 900; margin-bottom: 14px; }
+  .pg-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .pg-pair img { width: 100%; border-radius: 8px; box-shadow: 0 6px 16px rgba(0,0,0,0.1); }
 
-  /* 05 CURRICULUM */
-  .part-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 26px; }
-  .part-card { background: #FFFFFF; border: 1px solid var(--line); padding: 28px; }
-  .part-top { display: flex; justify-content: space-between; font-size: 12px; letter-spacing: 0.1em; color: var(--teal); font-weight: 700; margin-bottom: 10px; }
-  .part-card h4 { font-family: 'Noto Serif KR', serif; font-size: 19px; margin-bottom: 4px; }
-  .part-en { font-family: 'Playfair Display', serif; font-style: italic; font-size: 13.5px; color: var(--muted); margin-bottom: 14px; }
-  .part-card ul { list-style: none; border-top: 1px solid var(--line); padding-top: 12px; margin-bottom: 14px; }
-  .part-card li { font-size: 13.5px; color: #3D3A35; padding: 4px 0; }
-  .part-bonus { font-size: 12.5px; color: var(--teal); font-weight: 600; border-top: 1px dashed var(--line); padding-top: 10px; }
+  /* 06 CERTIFICATE + BONUS + SPECS */
+  .cert-hero { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 20px; margin-bottom: 24px; }
+  .cert-card { position: relative; border-radius: 18px; overflow: hidden; }
+  .cert-card img { width: 100%; height: 310px; object-fit: cover; }
+  .cert-cap { position: absolute; left: 0; right: 0; bottom: 0; padding: 16px 20px; background: linear-gradient(transparent, rgba(0,0,0,0.78)); color: #fff; }
+  .cert-cap strong { display: block; font-size: 17px; font-weight: 800; }
+  .cert-cap span { font-size: 13px; color: rgba(255,255,255,0.9); }
+  .bn-strip { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; margin-bottom: 22px; }
+  .bn-card { border-radius: 12px; padding: 8px; text-align: center; }
+  .bn-card img { width: 100%; border-radius: 6px; margin-bottom: 8px; box-shadow: 0 4px 10px rgba(0,0,0,0.08); }
+  .bn-card span { font-size: 12.5px; font-weight: 800; }
+  .spec-bar { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+  .spec-pill { border-radius: 12px; padding: 14px 12px; text-align: center; }
+  .spec-pill small { display: block; font-size: 11.5px; font-weight: 700; margin-bottom: 3px; }
+  .spec-pill strong { font-size: 14.5px; font-weight: 900; }
 
-  /* 06 SPECS */
-  .spec-split { display: grid; grid-template-columns: 0.95fr 1.05fr; gap: 40px; align-items: center; }
-  .spec-split img { width: 100%; display: block; border: 1px solid var(--line); }
-  .spec-dl { border-top: 1px solid var(--line); }
-  .spec-row { display: grid; grid-template-columns: 130px 1fr; padding: 14px 0; border-bottom: 1px solid var(--line); font-size: 14.5px; }
-  .spec-row dt { color: var(--teal); font-weight: 700; font-size: 13px; letter-spacing: 0.04em; }
-
-  /* 07 FAQ */
-  .faq-list { display: grid; gap: 18px; margin-bottom: 52px; }
-  .faq-item { border-bottom: 1px solid var(--line); padding-bottom: 18px; }
-  .faq-item h4 { font-size: 16.5px; font-weight: 700; margin-bottom: 6px; }
-  .faq-item p { font-size: 14.5px; color: var(--muted); }
-  .colophon { text-align: center; padding: 44px 28px; background: #1C1B19; color: var(--paper); }
-  .colophon h3 { font-size: 26px; font-weight: 700; margin-bottom: 10px; }
-  .colophon p { font-size: 14.5px; color: #C8C2B8; }
+  /* 07 COMPACT FAQ + CLOSING PHOTO */
+  .fq-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 28px; }
+  .fq-item { border-radius: 14px; padding: 18px 20px; }
+  .fq-item strong { display: block; font-size: 15px; font-weight: 800; margin-bottom: 5px; }
+  .fq-item p { font-size: 13.5px; }
+  .closing-banner { position: relative; border-radius: 20px; overflow: hidden; height: 260px; }
+  .closing-banner img { width: 100%; height: 100%; object-fit: cover; }
+  .closing-ov { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(8,40,45,0.86) 0%, rgba(8,40,45,0.52) 60%, rgba(8,40,45,0.22) 100%); display: flex; flex-direction: column; justify-content: center; padding: 36px 40px; color: #fff; }
+  .closing-ov h3 { font-size: 27px; font-weight: 900; margin-bottom: 8px; word-break: keep-all; }
+  .closing-ov p { font-size: 15px; color: #D1FAE5; }
 
   @media (max-width: 760px) {
-    .hero-split, .ed-header, .essay-grid, .feature-photo-grid, .gallery-3, .part-grid, .spec-split { grid-template-columns: 1fr; }
-    .bonus-strip { grid-template-columns: repeat(2, 1fr); }
-    .hero h1 { font-size: 29px; }
-    .hero-gallery .cover-inset { left: 16px; bottom: 16px; width: 130px; }
+    .hero-grid, .binder-split, .bento-grid, .spot-row, .spot-row.rev, .pg-grid, .cert-hero, .fq-grid { grid-template-columns: 1fr; }
+    .bn-strip { grid-template-columns: repeat(2, 1fr); }
+    .spec-bar { grid-template-columns: repeat(2, 1fr); }
+    .sec-head h2 { font-size: 24px; }
   }
+  
+  body { background: #FAF8F5; color: #1C1B19; }
+  .serif, .sec-head h2, .binder-copy h3, .spot-info h3, .pg-card h4, .closing-ov h3 { font-family: 'Noto Serif KR', Georgia, serif; }
+  .hero { padding: 56px 0 72px; border-bottom: 1px solid #E5DFD5; }
+  .masthead { display: flex; justify-content: space-between; font-size: 11.5px; letter-spacing: 0.14em; color: #6E6A63; padding-bottom: 18px; border-bottom: 1px solid #E5DFD5; margin-bottom: 40px; }
+  .hero-grid { display: grid; grid-template-columns: 0.95fr 1.05fr; gap: 44px; align-items: center; }
+  .eyebrow { display: block; font-size: 11.5px; letter-spacing: 0.15em; color: #0E5B63; font-weight: 700; margin-bottom: 14px; }
+  .hero h1 { font-size: 38px; font-weight: 700; line-height: 1.3; margin-bottom: 16px; word-break: keep-all; }
+  .lead { font-size: 15.5px; color: #6E6A63; }
+  .ed-stage { position: relative; }
+  .ed-bg { width: 100%; height: 390px; object-fit: cover; }
+  .ed-cov { position: absolute; left: -24px; bottom: -22px; width: 165px; border: 4px solid #FAF8F5; box-shadow: 0 22px 44px rgba(28,27,25,0.28); }
+  .sec-alt { background: #F3EFE8; border-top: 1px solid #E5DFD5; border-bottom: 1px solid #E5DFD5; }
+  .sec-dark { background: #1C1B19; color: #FAF8F5; }
+  .sec-tag { color: #0E5B63; letter-spacing: 0.14em; } .sec-dark .sec-tag { color: #C8A97E; }
+  .sec-head p { color: #6E6A63; }
+  .binder-split, .bento-card, .spot-row, .pg-card, .bn-card { background: #fff; border: 1px solid #E5DFD5; border-radius: 6px; }
+  .wall-wrap, .cert-card, .closing-banner { border-radius: 6px; }
+  .mini-stats div { background: #FAF8F5; border: 1px solid #E5DFD5; color: #0E5B63; border-radius: 4px; }
+  .bento-card span { color: #6E6A63; }
+  .spot-badge { background: #0E5B63; color: #fff; border-radius: 4px; }
+  .co { background: #FAF8F5; border-left: 3px solid #0E5B63; border-radius: 0; }
+  .pg-badge { background: #1C1B19; color: #FAF8F5; border-radius: 3px; } .pg-genre { color: #6E6A63; }
+  .spec-pill { background: #1C1B19; color: #FAF8F5; border-radius: 4px; } .spec-pill small { color: #C8A97E; }
+  .fq-item { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.14); border-radius: 4px; }
+  .fq-item strong { color: #C8A97E; } .fq-item p { color: #D6D1C7; }
+
 </style>
 </head>
 <body>
-  <section class="hero" data-section="01_hero">
+<div class="page-shell">
+  
+        <section class="hero" data-section="01_hero">
+          <div class="wrap">
+            <div class="masthead"><span>ONE-SENTENCE SUMMARY POWER</span><span>102 PAGES PRINTABLE PDF · GRADE 4–6</span></div>
+            <div class="hero-grid">
+              <div>
+                <span class="eyebrow">FACT TRACKER ENGLISH EDITION</span>
+                <h1 class="serif">고대 이집트를 읽고,<br>아이의 언어로 요약하는 시간</h1>
+                <p class="lead">20편의 컬러 논픽션 · 100단어 간격 반복 · 21p 상세 해설</p>
+              </div>
+              <div class="ed-stage" data-parallax="0.03">
+                <img class="ed-bg" src="./assets/processed/hero_editorial_egypt.png" alt="딥 틸 데스크 실제 페이지">
+                <img class="ed-cov" src="./assets/original/p01_cover.png" alt="표지">
+              </div>
+            </div>
+          </div>
+        </section>
+
+  <!-- 02: 102P PAGE WALL + SPIRAL BINDER -->
+  <section class="sec sec-alt" data-section="02_volume">
     <div class="wrap">
-      <div class="masthead">
-        <span>ONE-SENTENCE SUMMARY POWER · ENGLISH EDITION</span>
-        <span>ISSUE 01 · ANCIENT EGYPT · 102 PAGES PDF</span>
+      <div class="sec-head">
+        <span class="sec-tag">102 PAGES AT A GLANCE</span>
+        <h2>말보다 먼저 보여드립니다,<br>압도적 102페이지 풀컬러 구성</h2>
+        <p>표지·20개 풀컬러 지문·요약 워크시트·누적 어휘·퍼즐·미니 사전·21p 해설·수료증까지 한 파일에!</p>
       </div>
-      <div class="hero-split">
-        <div>
-          <span class="issue-tag">Fact Tracker Reading &amp; Vocabulary</span>
-          <h1 class="serif">고대 이집트를 읽고,<br>아이의 언어로 요약하는 시간</h1>
-          <p class="hero-lead">나일강의 범람부터 미라의 비밀, 투탕카멘의 무덤까지. 20편의 정선된 영어 논픽션 지문과 한 문장 요약 워크북으로 아이의 책상 위에 깊이 있는 독서의 리듬을 선물합니다.</p>
-          <dl class="meta-table">
-            <div><dt>Format</dt><dd>A4 Printable PDF (102p)</dd></div>
-            <div><dt>Level</dt><dd>Grade 4–6 · 초등 고학년</dd></div>
-            <div><dt>Curriculum</dt><dd>4 Parts · 20 Units · 100 Words</dd></div>
-            <div><dt>Included</dt><dd>미니 사전 · 21p 해설 · 수료증</dd></div>
-          </dl>
-        </div>
-        <div class="hero-gallery" data-parallax="0.03">
-          <img class="main-photo" src="./assets/processed/hero_editorial_egypt.png" alt="딥 틸 리넨 매트 위 실제 Unit 01 출력 페이지">
-          <img class="cover-inset" src="./assets/original/p01_cover.png" alt="Mummies and Pyramids 표지">
+      <div class="wall-wrap"><img src="./assets/processed/page_wall_102p.jpg" alt="102페이지 실제 PDF 한눈에 보기 몽타주"></div>
+      <div class="binder-split">
+        <img src="./assets/processed/scene_binder_102p.png" alt="실제 표지가 스프링 제본된 102p 출력물">
+        <div class="binder-copy">
+          <h3>PDF 한 권으로 종이책 이상의 볼륨감</h3>
+          <p>집 프린터로 한 번에 제본해 두거나, 하루 3장씩 필요한 유닛만 무한 반복 출력해 활용하세요.</p>
+          <div class="mini-stats">
+            <div>📄 총 102p A4 원본</div>
+            <div>🎨 23p 풀컬러 삽화</div>
+            <div>🔁 무한 프린트 복습</div>
+            <div>✅ 21p 엄마표 해설</div>
+          </div>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="sec" data-section="02_problem">
+  <!-- 03: 4 VISUAL LIFESTYLE SCENES -->
+  <section class="sec" data-section="03_scenes">
     <div class="wrap">
-      <div class="essay-grid">
-        <img src="./assets/processed/parent_child_reading.png" alt="학부모와 아이가 함께 영어 독해를 하는 장면">
-        <div>
-          <p class="pull-quote serif">“영어책을 덮고 난 뒤, 아이가 자신의 언어로 한 문장을 말할 수 있을 때 비로소 독해가 완성됩니다.”</p>
-          <p class="essay-body">많은 아이들이 영어 원서를 읽지만, 문단의 핵심을 짚어내거나 새 단어를 오래 기억하는 데 어려움을 겪습니다. Mummies &amp; Pyramids 102p 워크북은 단순 문제 풀이를 넘어, 읽고·구조화하고·다시 꺼내 쓰는 ‘진짜 독서 근육’을 기르기 위해 기획되었습니다.</p>
+      <div class="sec-head">
+        <span class="sec-tag">HOW FAMILIES USE IT</span>
+        <h2>책상 위에서, 태블릿에서,<br>원서와 함께 살아나는 영어 루틴</h2>
+      </div>
+      <div class="bento-grid"><figure class="bento-card">
+          <div class="bento-img"><img src="./assets/processed/hero_homeschool_warm.png" alt="하루 15분 · 엄마표 홈스쿨링"></div>
+          <figcaption><strong>하루 15분 · 엄마표 홈스쿨링</strong><span>집 책상에서 3장만 출력해 함께 완성</span></figcaption>
+        </figure><figure class="bento-card">
+          <div class="bento-img"><img src="./assets/processed/study_table_books.png" alt="영어 원서·리딩북 완벽 연계"></div>
+          <figcaption><strong>영어 원서·리딩북 완벽 연계</strong><span>원서 독서 전후 배경지식·독후 워크북</span></figcaption>
+        </figure><figure class="bento-card">
+          <div class="bento-img"><img src="./assets/processed/scene_ipad_study.png" alt="프린트 & 태블릿 필기 겸용"></div>
+          <figcaption><strong>프린트 & 태블릿 필기 겸용</strong><span>A4 출력은 물론 아이패드·굿노트 바로 필기</span></figcaption>
+        </figure><figure class="bento-card">
+          <div class="bento-img"><img src="./assets/processed/scene_puzzle_fun.png" alt="5유닛마다 즐거운 어휘 퍼즐"></div>
+          <figcaption><strong>5유닛마다 즐거운 어휘 퍼즐</strong><span>십자말풀이·틀린 단어 찾기로 복습 재미 UP</span></figcaption>
+        </figure></div>
+    </div>
+  </section>
+
+  <!-- 04: VISUAL CALLOUT SPOTLIGHT (REAL P.6, P.7, P.8) -->
+  <section class="sec sec-alt" data-section="04_preview">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-tag">3-PAGE DAILY ROUTINE</span>
+        <h2>하루 3장, 실제 페이지로 보는 핵심 설계</h2>
+      </div>
+      <div class="spot-list">
+        <div class="spot-row">
+          <div class="spot-page"><img src="./assets/original/p06_unit01_reading.png" alt="Unit 01 리딩 실제 페이지"></div>
+          <div class="spot-info">
+            <span class="spot-badge">STEP 1 · READ</span>
+            <h3>생생한 삽화 + 4문단 핵심 지문</h3>
+            <div class="callouts">
+              <div class="co">① 문단 번호(P1~P4)로 글의 뼈대 즉시 파악</div>
+              <div class="co">② 본문 속 별표(*) 핵심 어휘 5개 자동 강조</div>
+              <div class="co">③ 하단 Word Box 발음기호·어린이 영영 정의</div>
+            </div>
+          </div>
+        </div>
+        <div class="spot-row rev">
+          <div class="spot-info">
+            <span class="spot-badge">STEP 2 · SUMMARIZE</span>
+            <h3>다이어그램 → 한 문장 요약 완성</h3>
+            <div class="callouts">
+              <div class="co">① 문단별 키워드 &amp; 중심 내용 빈칸 정리 표</div>
+              <div class="co">② 한눈에 구조가 잡히는 시각 다이어그램</div>
+              <div class="co">③ 글자 수 힌트 레터박스로 영작 부담 제로</div>
+            </div>
+          </div>
+          <div class="spot-page"><img src="./assets/original/p07_unit01_summary.png" alt="Unit 01 요약 실제 페이지"></div>
+        </div>
+        <div class="spot-row">
+          <div class="spot-page"><img src="./assets/original/p08_unit01_vocab.png" alt="Unit 01 어휘 실제 페이지"></div>
+          <div class="spot-info">
+            <span class="spot-badge">STEP 3 · CUMULATIVE VOCAB</span>
+            <h3>까먹을 틈 없는 100단어 누적 복습</h3>
+            <div class="callouts">
+              <div class="co">① [NEW] 5단어 + 이전 [Review] 단어 누적 출제</div>
+              <div class="co">② 뜻 매칭 → 문맥 빈칸 → 스펠링 3단계 점검</div>
+              <div class="co">③ 상단 Score 점수 칸으로 성취도 기록</div>
+            </div>
+          </div>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="sec" data-section="03_benefits">
-    <div class="wrap">
-      <div class="ed-header">
-        <div><div class="kicker">CURATED METHODOLOGY</div><h2 class="serif">읽기에서 끝나지 않고,<br>생각을 구조화하는 경험</h2></div>
-        <p>원서를 읽고 흘려보내는 대신, 집에서 프린트한 세 장의 워크시트 위에서 문단의 핵심을 찾고, 다이어그램으로 정리하고, 100개의 어휘를 반복해 자신의 지식으로 쌓아 올립니다.</p>
-      </div>
-      <div class="feature-photo-grid">
-        <img src="./assets/processed/study_table_books.png" alt="원서와 실제 Unit 01 출력물이 놓인 스터디 테이블">
-        <ul class="story-points">
-          <li><span class="idx">01.</span><strong>7가지 장르로 넓히는 비문학 독해력</strong><p>설명문, 기행문, 뉴스 리포트, 대화문, 설득문까지 다채로운 글쓰기 형식을 자연스럽게 익힙니다.</p></li>
-          <li><span class="idx">02.</span><strong>간격 반복으로 완성하는 100단어</strong><p>매 유닛 [NEW] 5단어와 이전 [Review] 단어가 유기적으로 재등장해 억지 암기 없이 기억에 남습니다.</p></li>
-          <li><span class="idx">03.</span><strong>원하는 순간, 필요한 만큼 프린트</strong><p>디지털 PDF 한 권으로 아이의 속도에 맞춰 출력하고, 원서 독서와 나란히 홈스쿨링을 이어갑니다.</p></li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <section class="sec" data-section="04_preview">
-    <div class="wrap">
-      <div class="ed-header">
-        <div><div class="kicker">INSIDE THE WORKBOOK</div><h2 class="serif">한 유닛을 채우는<br>세 장의 여백과 리듬</h2></div>
-        <p>실제 PDF 원본 페이지 그대로입니다. 인쇄했을 때 가장 편안한 시선 흐름과 필기 공간을 세심하게 설계했습니다.</p>
-      </div>
-      <div class="gallery-3">
-        <div class="g-item"><figure><img src="./assets/original/p06_unit01_reading.png" alt="Unit 01 리딩"></figure><span class="cap-num">Plate I · Reading</span><h4>지문 독해 &amp; Word Box</h4><p>4개의 짧은 문단과 실사 삽화, 발음 기호가 담긴 5단어 상자.</p></div>
-        <div class="g-item"><figure><img src="./assets/original/p07_unit01_summary.png" alt="Unit 01 요약"></figure><span class="cap-num">Plate II · Summary</span><h4>시각 다이어그램 &amp; 한 문장 요약</h4><p>문단 표에서 출발해 레터박스 한 문장 요약으로 이어지는 사고 흐름.</p></div>
-        <div class="g-item"><figure><img src="./assets/original/p08_unit01_vocab.png" alt="Unit 01 어휘"></figure><span class="cap-num">Plate III · Review</span><h4>누적 간격 반복 어휘 체크</h4><p>뜻 매칭, 문맥 완성, 스펠링까지 3단계로 마무리하는 어휘 점검.</p></div>
-      </div>
-      <div class="bonus-strip">
-        <div class="bonus-card">
-          <div class="bonus-thumb"><img src="./assets/original/p21_vocab_bank.png" alt="파트별 어휘 뱅크"></div>
-          <h5>파트별 어휘 뱅크</h5>
-          <p>5유닛마다 25개 핵심 단어를 발음·뜻과 함께 한눈에 복습</p>
-        </div>
-        
-
-        <div class="bonus-card">
-          <div class="bonus-thumb"><img src="./assets/original/p76_crossword.png" alt="재미있는 파트 브레이크"></div>
-          <h5>재미있는 파트 브레이크</h5>
-          <p>십자말풀이·틀린 단어 찾기 등 4종의 게임형 어휘 활동</p>
-        </div>
-        
-
-        <div class="bonus-card">
-          <div class="bonus-thumb"><img src="./assets/original/p77_mini_dict.png" alt="A–Z 100단어 미니 사전"></div>
-          <h5>A–Z 100단어 미니 사전</h5>
-          <p>어린이 눈높이 영영 정의와 발음기호가 담긴 알파벳 사전(4p)</p>
-        </div>
-        
-
-        <div class="bonus-card">
-          <div class="bonus-thumb"><img src="./assets/original/p82_answer_key.png" alt="21p 상세 정답·해설"></div>
-          <h5>21p 상세 정답·해설</h5>
-          <p>전 유닛 모범 요약·다이어그램·어휘 해설로 엄마표 완벽 지도</p>
-        </div>
-        
-
-        <div class="bonus-card">
-          <div class="bonus-thumb"><img src="./assets/original/p102_certificate.png" alt="완주 수료증 & 독서 로그"></div>
-          <h5>완주 수료증 & 독서 로그</h5>
-          <p>20유닛 완주 후 이름과 날짜를 적어 성취감을 선물하는 수료증</p>
-        </div>
-        </div>
-    </div>
-  </section>
-
+  <!-- 05: 4-PART VISUAL CURRICULUM GALLERY -->
   <section class="sec" data-section="05_curriculum">
     <div class="wrap">
-      <div class="ed-header">
-        <div><div class="kicker">TABLE OF CONTENTS</div><h2 class="serif">4개의 챕터, 20편의 여정</h2></div>
-        <p>초등 4~6학년부터 챕터북 원서 독자, 예비 중등 학습자까지 고대 이집트의 역사와 문화를 영어로 탐험합니다.</p>
+      <div class="sec-head">
+        <span class="sec-tag">4 PARTS · 20 UNITS · 7 GENRES</span>
+        <h2>고대 이집트 20편, 실제 컬러 내지 갤러리</h2>
+        <p>설명문·대화문·뉴스·기행문·설득문·에세이·반응문까지 7가지 장르를 생생한 삽화로 만납니다.</p>
       </div>
-      <div class="part-grid">
-        <div class="part-card">
-          <div class="part-top">
-            <span class="part-num">PART 1</span>
-            <span class="part-pg">pp. 5–22</span>
+      <div class="pg-grid"><div class="pg-card">
+          <div class="pg-head">
+            <span class="pg-badge">PART 1 · U01–05</span>
+            <span class="pg-genre">설명문 · 반응문 · 대화문</span>
           </div>
-          <h4>나일강 문명과 고대 이집트의 일상</h4>
-          <div class="part-en">Land of the Nile & Everyday Life</div>
-          <ul><li>Unit 01 · The Gift of the Nile: Floods and Farming (설명문)</li><li>Unit 02 · Upper and Lower Egypt Become One (설명문)</li><li>Unit 03 · Reading Picture Words: Hieroglyphs (반응문)</li><li>Unit 04 · Growing Up in Ancient Egypt (설명문)</li><li>Unit 05 · Scribes, Artists, and Pharaohs (대화문)</li></ul>
-          <div class="part-bonus">★ Part 1 어휘 뱅크(25단어) + 틀린 단어 찾기 게임</div>
-        </div>
-        
-
-        <div class="part-card">
-          <div class="part-top">
-            <span class="part-num">PART 2</span>
-            <span class="part-pg">pp. 23–40</span>
+          <h4>나일강 문명과 상형문자</h4>
+          <div class="pg-pair">
+            <img src="./assets/original/p12_unit03_hieroglyphs.png" alt="나일강 문명과 상형문자 샘플 1">
+            <img src="./assets/original/p18_unit05_dialogue.png" alt="나일강 문명과 상형문자 샘플 2">
           </div>
-          <h4>신·신전 그리고 미라 제작의 비밀</h4>
-          <div class="part-en">Gods, Temples & The Secret of Mummies</div>
-          <ul><li>Unit 06 · Special Animals of Ancient Egypt (뉴스 리포트)</li><li>Unit 07 · Temples and the Promise of the Next Life (설명문)</li><li>Unit 08 · Meet the Gods and Goddesses of Egypt (설명문)</li><li>Unit 09 · How to Make a Mummy in 70 Days (설명문)</li><li>Unit 10 · A Lucky Charm in My Pocket: Magic Amulets (에세이)</li></ul>
-          <div class="part-bonus">★ Part 2 어휘 뱅크(25단어) + 다의어 퀴즈</div>
-        </div>
-        
-
-        <div class="part-card">
-          <div class="part-top">
-            <span class="part-num">PART 3</span>
-            <span class="part-pg">pp. 41–58</span>
+        </div><div class="pg-card">
+          <div class="pg-head">
+            <span class="pg-badge">PART 2 · U06–10</span>
+            <span class="pg-genre">뉴스 리포트 · 설명문 · 에세이</span>
           </div>
-          <h4>장례 의식·대피라미드·스핑크스</h4>
-          <div class="part-en">Funerals, Pyramids & The Great Sphinx</div>
-          <ul><li>Unit 11 · Walking Through the Great Pyramids of Giza (기행문)</li><li>Unit 12 · The Journey of an Egyptian Funeral (설명문)</li><li>Unit 13 · Spells for the Next Life: The Book of the Dead (설명문)</li><li>Unit 14 · From Mud Bricks to Stone: Imhotep's First Pyramid (반응문)</li><li>Unit 15 · Protect the Great Sphinx and Ancient Wonders! (설득문)</li></ul>
-          <div class="part-bonus">★ Part 3 어휘 뱅크(25단어) + 단어 연상 챌린지</div>
-        </div>
-        
-
-        <div class="part-card">
-          <div class="part-top">
-            <span class="part-num">PART 4</span>
-            <span class="part-pg">pp. 59–76</span>
+          <h4>신전과 미라 제작의 비밀</h4>
+          <div class="pg-pair">
+            <img src="./assets/original/p24_unit06_news.png" alt="신전과 미라 제작의 비밀 샘플 1">
+            <img src="./assets/original/p33_unit09_mummy.png" alt="신전과 미라 제작의 비밀 샘플 2">
           </div>
-          <h4>왕가의 계곡·투탕카멘·현대 이집트학</h4>
-          <div class="part-en">Tombs, King Tut & Modern Egyptology</div>
-          <ul><li>Unit 16 · Shabtis and Bright Tomb Paintings (설명문)</li><li>Unit 17 · Secret Traps vs. Clever Tomb Robbers (설명문)</li><li>Unit 18 · Hidden in the Valley of the Kings (설명문)</li><li>Unit 19 · Inside the Boy King's Tomb: Interview (대화문)</li><li>Unit 20 · Breaking News: What Mummies Still Teach Us Today (뉴스)</li></ul>
-          <div class="part-bonus">★ Part 4 어휘 뱅크(25단어) + 고대 이집트 십자말풀이</div>
-        </div>
-        </div>
+        </div><div class="pg-card">
+          <div class="pg-head">
+            <span class="pg-badge">PART 3 · U11–15</span>
+            <span class="pg-genre">기행문 · 설명문 · 설득문</span>
+          </div>
+          <h4>대피라미드와 스핑크스</h4>
+          <div class="pg-pair">
+            <img src="./assets/original/p42_unit11_pyramids.png" alt="대피라미드와 스핑크스 샘플 1">
+            <img src="./assets/original/p54_unit15_sphinx.png" alt="대피라미드와 스핑크스 샘플 2">
+          </div>
+        </div><div class="pg-card">
+          <div class="pg-head">
+            <span class="pg-badge">PART 4 · U16–20</span>
+            <span class="pg-genre">설명문 · 인터뷰 · 뉴스</span>
+          </div>
+          <h4>투탕카멘과 현대 이집트학</h4>
+          <div class="pg-pair">
+            <img src="./assets/original/p69_unit19_kingtut.png" alt="투탕카멘과 현대 이집트학 샘플 1">
+            <img src="./assets/original/p72_unit20_breaking.png" alt="투탕카멘과 현대 이집트학 샘플 2">
+          </div>
+        </div></div>
     </div>
   </section>
 
-  <section class="sec" data-section="06_specs">
+  <!-- 06: CERTIFICATE + BONUS + SPECS -->
+  <section class="sec sec-alt" data-section="06_bonus">
     <div class="wrap">
-      <div class="ed-header">
-        <div><div class="kicker">EDITION DETAILS</div><h2 class="serif">102페이지 디지털 에디션 사양</h2></div>
-        <p>가정용 프린터 출력과 태블릿 필기를 모두 고려해 제작한 고해상도 A4 원본 PDF입니다.</p>
+      <div class="sec-head">
+        <span class="sec-tag">ALL-IN-ONE BONUS &amp; SPECS</span>
+        <h2>완주 수료증부터 21p 친절한 해설까지</h2>
       </div>
-      <div class="spec-split">
-        <img src="./assets/processed/print_stack_closeup.png" alt="실제 워크북 A4 출력물 스택">
-        <dl class="spec-dl">
-          <div class="spec-row"><dt>FORMAT</dt><dd>A4 고해상도 인쇄용 PDF (결제 즉시 다운로드)</dd></div>
-          <div class="spec-row"><dt>LENGTH</dt><dd>총 102페이지 올인원 단권 구성</dd></div>
-          <div class="spec-row"><dt>CONTENTS</dt><dd>4 Parts · 20 Units · 100 Core Words · 4 Part Breaks</dd></div>
-          <div class="spec-row"><dt>APPENDIX</dt><dd>A–Z 100단어 미니 사전(4p) · 상세 정답·해설(21p) · 수료증(1p)</dd></div>
-          <div class="spec-row"><dt>PRINTING</dt><dd>가정 내 자녀 학습용 무한 프린트 · 태블릿 PDF 필기 호환</dd></div>
-        </dl>
+      <div class="cert-hero">
+        <div class="cert-card">
+          <img src="./assets/processed/scene_cert_smile.png" alt="실제 완주 수료증을 들고 웃는 아이">
+          <div class="cert-cap"><strong>p.102 완주 수료증 &amp; 독서 로그</strong><span>20유닛·100단어 완주 후 이름과 날짜를 적어 성취감 선물</span></div>
+        </div>
+        <div class="cert-card">
+          <img src="./assets/processed/print_stack_closeup.png" alt="실제 Unit 01 요약 페이지 A4 출력물">
+          <div class="cert-cap"><strong>A4 고해상도 인쇄 최적화</strong><span>컬러·흑백 인쇄 및 태블릿 PDF 필기 모두 선명하게</span></div>
+        </div>
+      </div>
+      <div class="bn-strip"><div class="bn-card"><img src="./assets/original/p21_vocab_bank.png" alt="파트별 어휘 뱅크"><span>파트별 어휘 뱅크</span></div><div class="bn-card"><img src="./assets/original/p76_crossword.png" alt="십자말풀이·게임"><span>십자말풀이·게임</span></div><div class="bn-card"><img src="./assets/original/p77_mini_dict.png" alt="A–Z 100단어 사전"><span>A–Z 100단어 사전</span></div><div class="bn-card"><img src="./assets/original/p82_answer_key.png" alt="21p 상세 해설"><span>21p 상세 해설</span></div><div class="bn-card"><img src="./assets/original/p102_certificate.png" alt="완주 수료증"><span>완주 수료증</span></div></div>
+      <div class="spec-bar">
+        <div class="spec-pill"><small>FILE FORMAT</small><strong>A4 고해상도 PDF</strong></div>
+        <div class="spec-pill"><small>TOTAL PAGES</small><strong>총 102페이지</strong></div>
+        <div class="spec-pill"><small>TARGET LEVEL</small><strong>초등 4~6학년</strong></div>
+        <div class="spec-pill"><small>PRINT LICENSE</small><strong>가정 내 무한 출력</strong></div>
       </div>
     </div>
   </section>
 
-  <section class="sec" style="border-bottom:none;" data-section="07_faq">
+  <!-- 07: COMPACT FAQ + CLOSING VISUAL -->
+  <section class="sec sec-dark" data-section="07_faq">
     <div class="wrap">
-      <div class="ed-header">
-        <div><div class="kicker">INFORMATION &amp; FAQ</div><h2 class="serif">이용 및 자주 묻는 질문</h2></div>
-        <p>구매 전 다운로드·인쇄·저작권 및 환불 기준을 안내해 드립니다.</p>
+      <div class="sec-head">
+        <span class="sec-tag">FAQ</span>
+        <h2>구매 전 자주 묻는 질문</h2>
       </div>
-      <div class="faq-list"><div class="faq-item"><h4>Q. 결제 후 교재는 어떻게 받나요?</h4><p>디지털 PDF 파일로 제공됩니다. 결제 완료 후 각 판매 채널의 다운로드 안내(또는 이메일/마이페이지)를 통해 즉시 다운로드하실 수 있습니다.</p></div>
-<div class="faq-item"><h4>Q. 몇 학년, 어느 정도 영어 수준의 아이에게 맞나요?</h4><p>초등 4~6학년(미국 기준 Grade 4–6) 및 영어 챕터북·매직트리하우스(Magic Tree House) 원서를 읽기 시작한 초등 중·고학년과 예비 중등 학생에게 가장 적합합니다.</p></div>
-<div class="faq-item"><h4>Q. 인쇄는 컬러로 해야 하나요? 흑백도 괜찮나요?</h4><p>컬러 인쇄 시 일러스트와 컬러 코딩 배지가 가장 선명하게 보이지만, 명도 대비를 고려해 설계했기 때문에 흑백 프린트나 태블릿(굿노트·삼성노트) 필기용으로도 깔끔하게 활용 가능합니다.</p></div>
-<div class="faq-item"><h4>Q. 가정 내 형제·자매가 함께 출력해 써도 되나요?</h4><p>네! 구매하신 가정 내 자녀 학습 목적이라면 횟수 제한 없이 반복 출력해 사용하실 수 있습니다. 단, 파일의 무단 공유·재배포·학원/상업적 배포는 저작권법상 금지됩니다.</p></div>
-<div class="faq-item"><h4>Q. 교환 및 환불 규정은 어떻게 되나요?</h4><p>디지털 콘텐츠(PDF) 특성상 파일 다운로드 또는 열람 이후에는 단순 변심에 의한 환불이 어렵습니다. 구매 전 상세페이지의 실제 내지 미리보기와 목차를 꼭 확인해 주세요.</p></div></div>
-      <div class="colophon">
-        <h3 class="serif">아이의 책상 위에 깊이 있는 영어 독서의 리듬을</h3>
-        <p>Mummies &amp; Pyramids 102p · One-Sentence Summary Power English Edition</p>
+      <div class="fq-grid"><div class="fq-item"><strong>Q. 파일은 어떻게 받나요?</strong><p>결제 즉시 A4 고해상도 PDF(102p)를 다운로드해 영구 소장하실 수 있습니다.</p></div><div class="fq-item"><strong>Q. 추천 학년과 영어 수준은?</strong><p>초등 4~6학년(Grade 4–6) 및 영어 챕터북·매직트리하우스 리딩 입문 학생에게 최적화되어 있습니다.</p></div><div class="fq-item"><strong>Q. 인쇄 횟수 제한이 있나요?</strong><p>가정 내 자녀 학습용이라면 횟수 제한 없이 무한 출력 및 태블릿 필기가 가능합니다. (무단 배포 금지)</p></div><div class="fq-item"><strong>Q. 환불 규정은 어떻게 되나요?</strong><p>디지털 PDF 특성상 파일 다운로드·열람 이후에는 단순 변심 환불이 불가합니다.</p></div></div>
+      <div class="closing-banner">
+        <img src="./assets/processed/parent_child_reading.png" alt="엄마와 아이가 함께 공부하는 모습">
+        <div class="closing-ov">
+          <h3>오늘 3장 출력으로 우리 아이의<br>첫 ‘영어 한 문장 요약’을 시작하세요</h3>
+          <p>Mummies &amp; Pyramids 102p English Edition · 구매 즉시 다운로드</p>
+        </div>
       </div>
     </div>
   </section>
+</div>
 
 <script>
-// Subtle 2.5D parallax motion for interactive web browsing (disabled automatically during static capture)
 if (!window.__STATIC_CAPTURE__) {
   const els = document.querySelectorAll('[data-parallax]');
   window.addEventListener('scroll', () => {
     const y = window.scrollY;
     els.forEach(el => {
-      const speed = parseFloat(el.dataset.parallax || '0.06');
-      el.style.transform = `translateY(${Math.round(y * speed)}px)`;
+      const s = parseFloat(el.dataset.parallax || '0.04');
+      el.style.transform = `translateY(${Math.round(y * s)}px)`;
     });
   }, { passive: true });
 }
