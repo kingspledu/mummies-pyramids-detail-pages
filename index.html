@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>4종 풀버전(7섹션) 통합 비교 허브 · Mummies &amp; Pyramids 102p</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;700;900&family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Pretendard', sans-serif; background: #0F172A; color: #F8FAFC; height: 100vh; display: flex; flex-direction: column; }
+  .topbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 20px; background: #1E293B; border-bottom: 1px solid #334155; }
+  .brand { font-size: 14px; font-weight: 800; color: #FFD17A; }
+  .tabs, .viewports { display: flex; gap: 6px; flex-wrap: wrap; }
+  button { border: 1px solid #475569; background: #0F172A; color: #CBD5E1; padding: 7px 14px; border-radius: 8px; font-size: 13px; font-weight: 700; cursor: pointer; }
+  button:hover { border-color: #94A3B8; color: #FFFFFF; }
+  button.active { background: #0E5B63; border-color: #2DD4BF; color: #FFFFFF; }
+  .stage { flex: 1; overflow: auto; display: flex; justify-content: center; align-items: flex-start; padding: 20px; background: #0B1120; }
+  iframe { width: 100%; max-width: 1280px; height: calc(100vh - 96px); border: none; border-radius: 12px; background: #FFFFFF; box-shadow: 0 24px 60px rgba(0,0,0,0.45); transition: max-width .25s ease; }
+</style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="brand">Mummies &amp; Pyramids 102p · 4종 풀버전(7섹션) 마스터</div>
+    <div class="tabs" id="verTabs">
+      <button class="active" data-src="ver_a_full.html">Ver A · 프리미엄 출판사</button>
+      <button data-src="ver_b_full.html">Ver B · 따뜻한 학부모 공감</button>
+      <button data-src="ver_c_full.html">Ver C · 전환율 커머스(860)</button>
+      <button data-src="ver_d_full.html">Ver D · 미니멀 매거진</button>
+      <button data-src="thumbnails.html">썸네일·배너 3종</button>
+    </div>
+    <div class="viewports" id="vpTabs">
+      <button class="active" data-w="1280px">데스크톱 (1280)</button>
+      <button data-w="1000px">와디즈 (1000)</button>
+      <button data-w="860px">스마트스토어 (860)</button>
+      <button data-w="412px">모바일 (412)</button>
+    </div>
+  </div>
+  <div class="stage"><iframe id="previewFrame" src="ver_a_full.html"></iframe></div>
+  <script>
+    const frame = document.getElementById('previewFrame');
+    document.querySelectorAll('#verTabs button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#verTabs button').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        frame.src = btn.dataset.src;
+      });
+    });
+    document.querySelectorAll('#vpTabs button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#vpTabs button').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        frame.style.maxWidth = btn.dataset.w;
+      });
+    });
+  </script>
+</body>
+</html>
